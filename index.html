@@ -9,7 +9,6 @@
     :root {
       --paper: #ffead3;
       --ink: #461b13;
-      --orange: #e95729;
       --rust: #922e17;
     }
 
@@ -96,57 +95,11 @@
       animation: sway 4.8s ease-in-out infinite;
     }
 
-    .stem {
-      position: absolute;
-      inset: 33% auto -2% 49%;
-      width: 17%;
-      border-left: 0.42rem solid #634029;
-      border-radius: 50%;
-      transform: rotate(-5deg);
-    }
-
-    .leaf {
-      position: absolute;
-      width: 26%;
-      height: 12%;
-      background: #844021;
-      border-radius: 0 90% 0 90%;
-    }
-
-    .leaf-left { left: 23%; bottom: 26%; transform: rotate(13deg); }
-    .leaf-right { left: 50%; bottom: 41%; transform: scaleX(-1) rotate(14deg); }
-
-    .bloom {
-      position: absolute;
-      top: 0;
-      left: 14%;
-      width: 72%;
-      aspect-ratio: 1;
-    }
-
-    .petal {
-      position: absolute;
-      width: 60%;
-      height: 53%;
-      border-radius: 58% 52% 56% 48%;
-      background: radial-gradient(ellipse at 50% 90%, #a92f23, var(--orange) 52%, #fa8450);
-      box-shadow: inset 0 0 0 1px #9c321f22;
-    }
-
-    .petal-top { top: 0; left: 19%; transform: rotate(-13deg); }
-    .petal-left { top: 24%; left: 0; transform: rotate(-76deg); }
-    .petal-right { top: 24%; right: 0; transform: rotate(70deg); }
-    .petal-bottom { bottom: 3%; left: 20%; transform: rotate(175deg); }
-
-    .center {
-      position: absolute;
-      inset: 42% auto auto 41%;
-      width: 19%;
-      aspect-ratio: 1;
-      border: 0.25rem dotted #f9a94c;
-      border-radius: 50%;
-      background: #57271d;
-      box-shadow: 0 0 0 0.15rem #742d1f;
+    .poppy {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
 
     .garden.paused .plant { animation-play-state: paused; }
@@ -182,19 +135,67 @@
       <button type="button" id="motion-toggle" aria-controls="garden" hidden>Pause animation</button>
     </section>
 
-    <div class="garden" id="garden" role="img" aria-label="An orange poppy against a golden sun">
+    <div class="garden" id="garden" role="img" aria-label="A golden-orange California poppy against a pale sun">
       <div class="sun"></div>
       <div class="plant">
-        <div class="stem"></div>
-        <div class="leaf leaf-left"></div>
-        <div class="leaf leaf-right"></div>
-        <div class="bloom">
-          <div class="petal petal-top"></div>
-          <div class="petal petal-left"></div>
-          <div class="petal petal-right"></div>
-          <div class="petal petal-bottom"></div>
-          <div class="center"></div>
-        </div>
+        <svg class="poppy" viewBox="0 0 280 385" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="back-petal" x1="0" y1="0" x2=".4" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#ffe18a"/>
+              <stop offset=".48" stop-color="#ffb22c"/>
+              <stop offset="1" stop-color="#e8680d"/>
+            </linearGradient>
+            <linearGradient id="front-petal" x1="0" y1="0" x2=".55" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#ffd65c"/>
+              <stop offset=".48" stop-color="#ffa615"/>
+              <stop offset="1" stop-color="#e9700e"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Stem and deeply divided blue-green foliage. -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150 390 C146 329 123 239 141 151" stroke="#41604d" stroke-width="5.5"/>
+            <g stroke="#466953" stroke-width="3.4">
+              <path d="M137 312 Q110 284 70 265 Q49 258 26 259
+                       M89 275 Q75 261 74 240 M80 271 Q68 260 55 243
+                       M67 264 Q50 267 34 282 M62 263 Q48 259 35 249
+                       M106 286 Q98 268 98 256 M105 285 Q86 283 73 295"/>
+              <path d="M135 268 Q157 241 190 228 Q215 221 242 215
+                       M184 231 Q196 216 192 201 M200 226 Q217 209 220 196
+                       M211 223 Q224 224 238 232 M226 218 Q235 211 246 204
+                       M175 236 Q180 247 197 251"/>
+              <path d="M147 351 Q177 322 215 307 Q232 302 250 301
+                       M199 314 Q205 300 202 289 M216 307 Q229 296 231 285
+                       M222 305 Q235 308 245 317 M185 322 Q199 322 211 334"/>
+            </g>
+            <g stroke="#557763" stroke-width="2.6">
+              <path d="M74 249 L66 240 M57 247 L48 242 M45 259 L37 253
+                       M43 275 L32 276 M84 290 L74 289 M97 265 L90 259
+                       M194 208 L202 199 M218 204 L208 201 M230 226 L242 225
+                       M189 248 L199 245 M205 297 L213 290 M227 295 L238 290
+                       M235 311 L246 311 M203 327 L214 326"/>
+            </g>
+          </g>
+
+          <!-- Four overlapping petals form a shallow cup in profile. -->
+          <path fill="#557763" d="M120 148 Q142 143 164 145 Q158 159 141 162 Q125 161 120 148Z"/>
+          <path fill="url(#back-petal)" stroke="#e68a1c" stroke-width="1"
+                d="M140 153 C105 152 77 125 67 91 C60 66 62 39 76 30
+                   C92 20 113 25 132 38 C151 54 152 105 140 153Z"/>
+          <path fill="url(#back-petal)" stroke="#e68a1c" stroke-width="1"
+                d="M136 153 C128 121 124 65 144 37 C155 21 189 15 204 29
+                   C218 43 215 71 201 100 C187 129 164 150 136 153Z"/>
+          <path fill="url(#front-petal)" stroke="#e68a1c" stroke-width="1"
+                d="M141 155 C99 156 64 133 47 101 C35 79 32 58 41 52
+                   C49 46 63 53 77 62 C103 78 135 110 141 155Z"/>
+          <path fill="url(#front-petal)" stroke="#e68a1c" stroke-width="1"
+                d="M134 155 C135 122 153 98 180 81 C202 67 222 60 234 65
+                   C242 68 242 79 234 99 C220 136 183 161 134 155Z"/>
+          <g fill="none" stroke="#fff2a4" stroke-width="1.5" stroke-linecap="round" opacity=".48">
+            <path d="M52 71 C72 91 82 119 112 138 M72 77 Q99 102 122 141
+                     M219 83 Q198 122 160 143 M199 91 Q181 122 150 146"/>
+          </g>
+        </svg>
       </div>
     </div>
   </main>
