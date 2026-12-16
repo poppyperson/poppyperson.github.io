@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffead3">
+  <title>Poppy Person</title>
+  <style>
+    :root {
+      --paper: #ffead3;
+      --ink: #461b13;
+      --orange: #e95729;
+      --rust: #922e17;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: center;
+      gap: clamp(2rem, 7vw, 7rem);
+      width: min(100% - 3rem, 70rem);
+      min-height: 100svh;
+      margin: auto;
+      padding-block: 2rem;
+    }
+
+    h1 {
+      margin: 0;
+      font: 700 clamp(4.4rem, 10vw, 9rem) / 0.82 Georgia, serif;
+      letter-spacing: -0.085em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--rust);
+      font-style: italic;
+    }
+
+    p {
+      margin: 1.75rem 0 1.25rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    button {
+      padding: 0.65rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: 2rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--rust);
+      outline-offset: 4px;
+    }
+
+    .garden {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border-radius: 50% 50% 1rem 1rem / 38% 38% 1rem 1rem;
+      background: linear-gradient(155deg, #ffd296, #fa9a57 58%, #ef7445);
+    }
+
+    .sun {
+      position: absolute;
+      inset: 12% 12% auto auto;
+      width: 35%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffe2a2;
+      box-shadow: 0 0 2.5rem #ffe2a280;
+    }
+
+    .plant {
+      position: absolute;
+      inset: 23% 15% 0;
+      transform-origin: center bottom;
+      animation: sway 4.8s ease-in-out infinite;
+    }
+
+    .stem {
+      position: absolute;
+      inset: 33% auto -2% 49%;
+      width: 17%;
+      border-left: 0.42rem solid #634029;
+      border-radius: 50%;
+      transform: rotate(-5deg);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 26%;
+      height: 12%;
+      background: #844021;
+      border-radius: 0 90% 0 90%;
+    }
+
+    .leaf-left { left: 23%; bottom: 26%; transform: rotate(13deg); }
+    .leaf-right { left: 50%; bottom: 41%; transform: scaleX(-1) rotate(14deg); }
+
+    .bloom {
+      position: absolute;
+      top: 0;
+      left: 14%;
+      width: 72%;
+      aspect-ratio: 1;
+    }
+
+    .petal {
+      position: absolute;
+      width: 60%;
+      height: 53%;
+      border-radius: 58% 52% 56% 48%;
+      background: radial-gradient(ellipse at 50% 90%, #a92f23, var(--orange) 52%, #fa8450);
+      box-shadow: inset 0 0 0 1px #9c321f22;
+    }
+
+    .petal-top { top: 0; left: 19%; transform: rotate(-13deg); }
+    .petal-left { top: 24%; left: 0; transform: rotate(-76deg); }
+    .petal-right { top: 24%; right: 0; transform: rotate(70deg); }
+    .petal-bottom { bottom: 3%; left: 20%; transform: rotate(175deg); }
+
+    .center {
+      position: absolute;
+      inset: 42% auto auto 41%;
+      width: 19%;
+      aspect-ratio: 1;
+      border: 0.25rem dotted #f9a94c;
+      border-radius: 50%;
+      background: #57271d;
+      box-shadow: 0 0 0 0.15rem #742d1f;
+    }
+
+    .garden.paused .plant { animation-play-state: paused; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    @media (max-width: 42rem) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 2rem;
+        width: min(100% - 3rem, 27rem);
+      }
+
+      h1 { font-size: clamp(3.35rem, 17vw, 6rem); }
+      .garden { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plant { animation: none; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="page-title">
+      <h1 id="page-title">Poppy <span>Person</span></h1>
+      <p>A little patch of sunshine.</p>
+      <button type="button" id="motion-toggle" aria-controls="garden" hidden>Pause animation</button>
+    </section>
+
+    <div class="garden" id="garden" role="img" aria-label="An orange poppy against a golden sun">
+      <div class="sun"></div>
+      <div class="plant">
+        <div class="stem"></div>
+        <div class="leaf leaf-left"></div>
+        <div class="leaf leaf-right"></div>
+        <div class="bloom">
+          <div class="petal petal-top"></div>
+          <div class="petal petal-left"></div>
+          <div class="petal petal-right"></div>
+          <div class="petal petal-bottom"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const garden = document.querySelector('#garden');
+    const motionToggle = document.querySelector('#motion-toggle');
+
+    motionToggle.addEventListener('click', () => {
+      const paused = garden.classList.toggle('paused');
+      motionToggle.textContent = paused ? 'Play animation' : 'Pause animation';
+    });
+
+    motionToggle.hidden = false;
+  </script>
+</body>
+</html>
